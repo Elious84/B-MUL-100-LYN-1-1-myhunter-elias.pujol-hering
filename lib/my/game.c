@@ -1,0 +1,105 @@
+/*
+** EPITECH PROJECT, 2023
+** B-MUL-100-LYN-1-1-myhunter-elias.pujol-hering
+** File description:
+** main.c
+*/
+
+#include "../../include/my_hunter.h"
+
+static void gamecond5(arg_t *arg)
+{
+    sfSprite_setTexture(arg->sprite_monster_death,
+        arg->monstre_death, sfTrue);
+    sfSprite_setTextureRect(arg->sprite_monster_death,
+        arg->rect_monster_death);
+    sfSprite_setScale(arg->sprite_monster_death,
+        arg->scale_monster);
+    sfSprite_setTexture(arg->sprite, arg->texture,
+        sfTrue);
+    sfSprite_setScale(arg->sprite, arg->scale);
+    sfSprite_setTexture(arg->interface,
+        arg->texture02, sfTrue);
+    sfSprite_setScale(arg->interface,
+        arg->scale_interface);
+    sfSprite_setPosition(arg->interface,
+        arg->pos_interface);
+    sfRenderWindow_setMouseCursorVisible(arg->window, sfFalse);
+    sfMusic_setLoop(arg->music, sfTrue);
+    sfMusic_play(arg->music);
+    sfMusic_setLoop(arg->music, sfFalse);
+}
+
+static void gamecond4(arg_t *arg)
+{
+    sfSprite_setTexture(arg->sprite_epee, arg->epee, sfTrue);
+    sfSprite_setScale(arg->sprite_epee, arg->scale_epee);
+    sfSprite_setPosition(arg->sprite_epee, arg->pos_epee);
+    sfSprite_setTexture(arg->sprite_vie_1, arg->vie_1, sfTrue);
+    sfSprite_setScale(arg->sprite_vie_1, arg->scale_vie);
+    sfSprite_setPosition(arg->sprite_vie_1, arg->pos_vie);
+    sfSprite_setOrigin(arg->sprite_monster, arg->origin_monster);
+    sfSprite_setTexture(arg->sprite_monster, arg->monstre, sfTrue);
+    sfSprite_setTextureRect(arg->sprite_monster, arg->rect_monster);
+    sfSprite_setScale(arg->sprite_monster, arg->scale_monster);
+    sfSprite_setPosition(arg->sprite_monster, arg->pos_monster);
+    sfSprite_setOrigin(arg->sprite_monster_death, arg->origin_monster_death);
+}
+
+static void gamecond3(arg_t *arg)
+{
+    arg->scale_epee = (sfVector2f){0.22, 0.22};
+    arg->pos_epee = (sfVector2f){0, 0};
+    arg->scale_vie = (sfVector2f){1.5, 1.5};
+    arg->pos_vie = (sfVector2f){90, 755};
+    arg->scale = (sfVector2f){1.34, 1.37};
+    arg->scale_interface = (sfVector2f){0.8, 0.15};
+    arg->pos_interface = (sfVector2f){30, 745};
+    arg->pos_monster = (sfVector2f){0, 200};
+    arg->death_pos = (sfVector2f){0, 0};
+    arg->scale_monster = (sfVector2f){2, 2};
+    arg->rect_monster = (sfIntRect){0, 0, 62, 72};
+    arg->rect_monster_death = (sfIntRect){0, 0, 62, 72};
+    arg->origin_monster = (sfVector2f){(558 / 2) / 9, (72 / 2) / 9};
+    arg->origin_monster_death = (sfVector2f){(372 / 2) / 9, (72 / 2) / 6};
+}
+
+static void gamecond2(arg_t *arg)
+{
+    arg->music = sfMusic_createFromFile("./music/game.wav");
+    arg->music_epee = sfMusic_createFromFile("./music/music_epee.wav");
+    arg->vie_1 = sfTexture_createFromFile("./image/vie_1.png", NULL);
+    arg->sprite_vie_1 = sfSprite_create();
+    arg->vie_2 = sfTexture_createFromFile("./image/vie_2.png", NULL);
+    arg->sprite_vie_2 = sfSprite_create();
+    arg->vie_3 = sfTexture_createFromFile("./image/vie_3.png", NULL);
+    arg->sprite_vie_3 = sfSprite_create();
+    arg->texture = sfTexture_createFromFile("./image/paysage.jpg", NULL);
+    arg->sprite = sfSprite_create();
+    arg->texture02 = sfTexture_createFromFile("./image/border.jpg", NULL);
+    arg->interface = sfSprite_create();
+    arg->monstre = sfTexture_createFromFile("./image/Dragon_1.png", NULL);
+    arg->sprite_monster = sfSprite_create();
+    arg->monstre_death = sfTexture_createFromFile
+        ("./image/dragon_death.png", NULL);
+    arg->sprite_monster_death = sfSprite_create();
+    arg->epee = sfTexture_createFromFile("./image/epee.png", NULL);
+    arg->sprite_epee = sfSprite_create();
+}
+
+void game(arg_t *arg)
+{
+    arg->indice = 0;
+    arg->nb_frame = 10;
+    arg->Clock = sfClock_create();
+    arg->minimum = 0;
+    arg->maximum = 600;
+    arg->vie = 3;
+    arg->reset_time = 0.1;
+    arg->move = (sfVector2f){50, 0};
+    gamecond2(arg);
+    gamecond3(arg);
+    gamecond4(arg),
+    gamecond5(arg);
+    game2(arg);
+}
