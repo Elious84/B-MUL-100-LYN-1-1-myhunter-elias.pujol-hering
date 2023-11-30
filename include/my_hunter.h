@@ -92,11 +92,47 @@ typedef struct arg{
     int vie;
     float reset_time;
     sfTime time;
+    int score;
+    int len_score;
+    int fd;
+    char *affichage_score;
+    int longueur;
+    char *buff;
+    sfFont *font;
+    sfFont *font2;
+    sfFont *font3;
+    sfFont *font4;
+    int high_score;
+    char *affichage_score2;
+    sfText *text;
+    sfText *text2;
+    sfText *text3;
+    sfText *text4;
+    sfVector2f pos_text;
+    sfVector2f scale_text;
+    sfVector2f pos_text2;
+    sfVector2f scale_text2;
+    char *affichage_score3;
+    char *affichage_score4;
+    sfVector2f pos_text3;
+    sfVector2f scale_text3;
+    sfVector2f pos_text4;
+    sfVector2f scale_text4;
+    int i;
+
 
 } arg_t;
 
-int game2(arg_t *arg);
-int game(arg_t *arg);
+void nbrstr(int nombre, char *chaine);
+void game2(arg_t *arg);
+void game(arg_t *arg);
 int gameover(arg_t *arg);
+int my_atoi(const char *str);
+int my_putstr(char const *str);
+void my_putchar(char c);
+int my_strlen(char const *str);
+void game3cond(arg_t *arg);
+int game3cond1(arg_t *arg);
+int game3cond4(arg_t *arg);
 
 #endif

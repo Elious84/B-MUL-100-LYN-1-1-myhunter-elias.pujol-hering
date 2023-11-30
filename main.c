@@ -7,7 +7,44 @@
 
 #include "include/my_hunter.h"
 
-void maincond4a(arg_t *arg)
+void maincond5(arg_t *arg)
+{
+    if (arg->event.type == sfEvtClosed) {
+        sfRenderWindow_close(arg->window);
+    }
+}
+
+void maincond11(arg_t *arg)
+{
+    while (sfRenderWindow_pollEvent(arg->window, &arg->event)) {
+        maincond5(arg);
+        arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
+        arg->pos_epee.x = arg->mouse.x - 25;
+        arg->pos_epee.y = arg->mouse.y - 25;
+        sfSprite_setPosition(arg->sprite_epee, arg->pos_epee);
+    }
+}
+
+void maincond10(char **av)
+{
+    if (av[1][0] == '-' && av[1][1] == 'h') {
+        my_putstr("Pour commencer le jeu appuyer sur le bouton start\n");
+        my_putstr("Règle du jeu:\n");
+        my_putstr("-Survivre le plus longtemps");
+        my_putstr(" possible et avoir le meilleur score\n");
+        my_putstr("-Chaque Dragon touchés vous ");
+        my_putstr("augmente votre score de 10 points\n");
+        my_putstr("-Eviter que les dragons depasse");
+        my_putstr(" de la fenetre sinon une vie en moins\n");
+        my_putstr("-Vous disposez de 3 vie sinon GAME OVER\n");
+        my_putstr("-Appuyer longtemp sur votre souris");
+        my_putstr(" permet de ralentir les dragons\n");
+        my_putstr("-Pour chaque dragon abbatue la vitesse augmente\n");
+        my_putstr("         BONNE CHANCE           \n");
+    }
+}
+
+static void maincond4a(arg_t *arg)
 {
     if (arg->event.type == sfEvtMouseButtonPressed) {
         sfRenderWindow_close(arg->window);
@@ -21,7 +58,7 @@ void maincond4(arg_t *arg)
     }
 }
 
-void if_clickbouton(arg_t *arg)
+static void if_clickbouton(arg_t *arg)
 {
     arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
     if (arg->mouse.x >= 671 && arg->mouse.x <= 860) {
@@ -33,13 +70,6 @@ void if_clickbouton(arg_t *arg)
         if (arg->mouse.y >= 464 && arg->mouse.y <= 516) {
             maincond4(arg);
         }
-    }
-}
-
-static void maincond5(arg_t *arg)
-{
-    if (arg->event.type == sfEvtClosed) {
-        sfRenderWindow_close(arg->window);
     }
 }
 
@@ -91,22 +121,20 @@ static void maincond1(arg_t *arg)
     arg->sprite_exit = sfSprite_create();
 }
 
-int main(void)
+int main(int ac, char **av)
 {
     arg_t *arg;
 
-    arg = malloc(sizeof(arg_t));
-    maincond1(arg);
-    maincond2(arg);
-    while (sfRenderWindow_isOpen(arg->window)) {
-        while (sfRenderWindow_pollEvent(arg->window, &arg->event)) {
-            maincond5(arg);
-            arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
-            arg->pos_epee.x = arg->mouse.x - 25;
-            arg->pos_epee.y = arg->mouse.y - 25;
-            sfSprite_setPosition(arg->sprite_epee, arg->pos_epee);
+    if (ac >= 2) {
+        maincond10(av);
+    } else {
+        arg = malloc(sizeof(arg_t));
+        maincond1(arg);
+        maincond2(arg);
+        while (sfRenderWindow_isOpen(arg->window)) {
+            maincond11(arg);
+            maincond3(arg);
         }
-        maincond3(arg);
+        return 0;
     }
-    return 0;
 }

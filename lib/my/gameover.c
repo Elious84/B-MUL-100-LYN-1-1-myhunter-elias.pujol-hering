@@ -7,14 +7,14 @@
 
 #include "../../include/my_hunter.h"
 
-static int gameovercond5(arg_t *arg)
+static void gameovercond5(arg_t *arg)
 {
     if (arg->event.type == sfEvtMouseButtonPressed) {
         game(arg);
     }
 }
 
-static int gameovercond5a(arg_t *arg)
+static void gameovercond5a(arg_t *arg)
 {
     if (arg->event.type == sfEvtMouseButtonPressed) {
         sfRenderWindow_close(arg->window);
@@ -24,7 +24,6 @@ static int gameovercond5a(arg_t *arg)
 void if_clickboutongameover(arg_t *arg)
 {
     arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
-    printf("%d , %d\n", arg->mouse.x, arg->mouse.y);
     if (arg->mouse.x >= 684 && arg->mouse.x <= 899) {
         if (arg->mouse.y >= 595 && arg->mouse.y <= 648) {
             gameovercond5a(arg);
@@ -37,7 +36,7 @@ void if_clickboutongameover(arg_t *arg)
     }
 }
 
-static int gameovercond6(arg_t *arg)
+static void gameovercond6(arg_t *arg)
 {
     sfRenderWindow_clear(arg->window, sfWhite);
     if_clickboutongameover(arg);
@@ -49,14 +48,14 @@ static int gameovercond6(arg_t *arg)
     sfRenderWindow_display(arg->window);
 }
 
-static int gameovercond4(arg_t *arg)
+static void gameovercond4(arg_t *arg)
 {
     if (arg->event.type == sfEvtClosed) {
         sfRenderWindow_close(arg->window);
     }
 }
 
-static int gameovercond3(arg_t *arg)
+static void gameovercond3(arg_t *arg)
 {
     sfSprite_setTexture(arg->sprite_exit, arg->exit, sfTrue);
     sfSprite_setScale(arg->sprite_exit, arg->scale_exit);
@@ -77,7 +76,7 @@ static int gameovercond3(arg_t *arg)
     sfMusic_play(arg->music_gameover);
 }
 
-static int gameovercond2(arg_t *arg)
+static void gameovercond2(arg_t *arg)
 {
     arg->scale = (sfVector2f){3, 1.3};
     arg->scale_interface = (sfVector2f){3, 1.5};
@@ -88,7 +87,7 @@ static int gameovercond2(arg_t *arg)
     arg->pos_epee = (sfVector2f){0, 0};
 }
 
-static int gameovercond1(arg_t *arg)
+static void gameovercond1(arg_t *arg)
 {
     arg->texture = sfTexture_createFromFile
         ("./image/cimeterydeath.jpg", NULL);

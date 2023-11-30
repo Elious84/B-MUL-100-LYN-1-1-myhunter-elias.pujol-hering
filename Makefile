@@ -7,6 +7,12 @@
 
 SRC_LIB	= lib/my/game.c \
 	lib/my/game2.c \
+	lib/my/nbrstr.c \
+	lib/my/my_atoi.c \
+	lib/my/my_putstr.c \
+	lib/my/my_putchar.c \
+	lib/my/my_strlen.c \
+	lib/my/game3.c \
 	lib/my/gameover.c
 
 
