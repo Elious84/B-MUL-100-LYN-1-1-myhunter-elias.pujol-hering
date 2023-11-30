@@ -7,7 +7,7 @@
 
 #include "../../include/my_hunter.h"
 
-static void game2cond8(arg_t *arg)
+static int game2cond8(arg_t *arg)
 {
     sfMusic_stop(arg->music_epee);
     sfMusic_play(arg->music_epee);
@@ -26,14 +26,14 @@ static void game2cond8(arg_t *arg)
     }
 }
 
-static void game2cond9(arg_t *arg)
+static int game2cond9(arg_t *arg)
 {
     if (arg->event.type == sfEvtMouseButtonPressed) {
         game2cond8(arg);
     }
 }
 
-static void game2cond7(arg_t *arg)
+static int game2cond7(arg_t *arg)
 {
     arg->vie -= 1;
     if (arg->vie == 2) {
@@ -57,7 +57,7 @@ static void game2cond7(arg_t *arg)
     }
 }
 
-static void game2cond6(arg_t *arg)
+static int game2cond6(arg_t *arg)
 {
     sfRenderWindow_clear(arg->window, sfWhite);
     sfRenderWindow_drawSprite(arg->window, arg->sprite, NULL);
@@ -73,7 +73,7 @@ static void game2cond6(arg_t *arg)
     sfRenderWindow_display(arg->window);
 }
 
-static void game2cond3(arg_t *arg)
+static int game2cond3(arg_t *arg)
 {
     arg->nb_frame += 1;
     arg->rect_monster_death.left += 62;
@@ -87,7 +87,7 @@ static void game2cond3(arg_t *arg)
     }
 }
 
-static void game2cond4(arg_t *arg)
+static int game2cond4(arg_t *arg)
 {
     if (arg->reset_time <= 0) {
         arg->rect_monster.left += 62;
@@ -102,7 +102,7 @@ static void game2cond4(arg_t *arg)
     }
 }
 
-static void game2cond2(arg_t *arg)
+static int game2cond2(arg_t *arg)
 {
     arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
         arg->pos_epee.x = arg->mouse.x - 25;
@@ -112,7 +112,7 @@ static void game2cond2(arg_t *arg)
     arg->reset_time -= sfTime_asSeconds(arg->time);
 }
 
-static void game2cond1(arg_t *arg)
+static int game2cond1(arg_t *arg)
 {
     if (arg->event.type == sfEvtClosed) {
         sfRenderWindow_close(arg->window);

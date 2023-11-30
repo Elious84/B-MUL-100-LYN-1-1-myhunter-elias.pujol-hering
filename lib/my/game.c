@@ -7,7 +7,7 @@
 
 #include "../../include/my_hunter.h"
 
-static void gamecond5(arg_t *arg)
+static int gamecond5(arg_t *arg)
 {
     sfSprite_setTexture(arg->sprite_monster_death,
         arg->monstre_death, sfTrue);
@@ -30,7 +30,7 @@ static void gamecond5(arg_t *arg)
     sfMusic_setLoop(arg->music, sfFalse);
 }
 
-static void gamecond4(arg_t *arg)
+static int gamecond4(arg_t *arg)
 {
     sfSprite_setTexture(arg->sprite_epee, arg->epee, sfTrue);
     sfSprite_setScale(arg->sprite_epee, arg->scale_epee);
@@ -46,7 +46,7 @@ static void gamecond4(arg_t *arg)
     sfSprite_setOrigin(arg->sprite_monster_death, arg->origin_monster_death);
 }
 
-static void gamecond3(arg_t *arg)
+static int gamecond3(arg_t *arg)
 {
     arg->scale_epee = (sfVector2f){0.22, 0.22};
     arg->pos_epee = (sfVector2f){0, 0};
@@ -64,7 +64,7 @@ static void gamecond3(arg_t *arg)
     arg->origin_monster_death = (sfVector2f){(372 / 2) / 9, (72 / 2) / 6};
 }
 
-static void gamecond2(arg_t *arg)
+static int gamecond2(arg_t *arg)
 {
     arg->music = sfMusic_createFromFile("./music/game.wav");
     arg->music_epee = sfMusic_createFromFile("./music/music_epee.wav");
@@ -87,7 +87,7 @@ static void gamecond2(arg_t *arg)
     arg->sprite_epee = sfSprite_create();
 }
 
-void game(arg_t *arg)
+int game(arg_t *arg)
 {
     arg->indice = 0;
     arg->nb_frame = 10;

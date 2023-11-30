@@ -74,6 +74,10 @@ typedef struct arg{
     sfVector2i mouse;
     sfFloatRect spriteBounds;
     sfVector2f move;
+    sfVector2f pos_exit;
+    sfTexture *exit;
+    sfSprite *sprite_exit;
+    sfVector2f scale_exit;
     sfTexture *monstre_death;
     sfSprite *sprite_monster_death;
     sfMusic* music_gameover;
@@ -92,7 +96,7 @@ typedef struct arg{
 } arg_t;
 
 int game2(arg_t *arg);
-void game(arg_t *arg);
+int game(arg_t *arg);
 int gameover(arg_t *arg);
 
 #endif

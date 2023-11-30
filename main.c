@@ -7,6 +7,13 @@
 
 #include "include/my_hunter.h"
 
+void maincond4a(arg_t *arg)
+{
+    if (arg->event.type == sfEvtMouseButtonPressed) {
+        sfRenderWindow_close(arg->window);
+    }
+}
+
 void maincond4(arg_t *arg)
 {
     if (arg->event.type == sfEvtMouseButtonPressed) {
@@ -17,6 +24,11 @@ void maincond4(arg_t *arg)
 void if_clickbouton(arg_t *arg)
 {
     arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
+    if (arg->mouse.x >= 671 && arg->mouse.x <= 860) {
+        if (arg->mouse.y >= 532 && arg->mouse.y <= 580) {
+            maincond4a(arg);
+        }
+    }
     if (arg->mouse.x >= 671 && arg->mouse.x <= 866) {
         if (arg->mouse.y >= 464 && arg->mouse.y <= 516) {
             maincond4(arg);
@@ -36,6 +48,7 @@ static void maincond3(arg_t *arg)
     sfRenderWindow_clear(arg->window, sfWhite);
     sfRenderWindow_drawSprite(arg->window, arg->sprite, NULL);
     sfRenderWindow_drawSprite(arg->window, arg->interface, NULL);
+    sfRenderWindow_drawSprite(arg->window, arg->sprite_exit, NULL);
     sfRenderWindow_drawSprite(arg->window, arg->sprite_epee, NULL);
     sfRenderWindow_display(arg->window);
     if_clickbouton(arg);
@@ -43,6 +56,9 @@ static void maincond3(arg_t *arg)
 
 static void maincond2(arg_t *arg)
 {
+    sfSprite_setTexture(arg->sprite_exit, arg->exit, sfTrue);
+    sfSprite_setPosition(arg->sprite_exit, arg->pos_exit);
+    sfSprite_setScale(arg->sprite_exit, arg->scale_exit);
     sfSprite_setTexture(arg->sprite, arg->texture, sfTrue);
     sfSprite_setScale(arg->sprite, arg->scale);
     sfSprite_setTexture(arg->interface, arg->texture02, sfTrue);
@@ -69,6 +85,10 @@ static void maincond1(arg_t *arg)
     arg->scale = (sfVector2f){0.8331, 1.02};
     arg->scale_interface = (sfVector2f){0.4, 0.4};
     arg->pos_interface = (sfVector2f){655, 410};
+    arg->exit = sfTexture_createFromFile("./image/exit.png", NULL);
+    arg->scale_exit = (sfVector2f){0.5, 0.3};
+    arg->pos_exit = (sfVector2f){638, 520};
+    arg->sprite_exit = sfSprite_create();
 }
 
 int main(void)

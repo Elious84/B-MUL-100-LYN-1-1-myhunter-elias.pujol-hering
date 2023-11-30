@@ -7,22 +7,60 @@
 
 #include "../../include/my_hunter.h"
 
-static void gameovercond5(arg_t *arg)
+static int gameovercond5(arg_t *arg)
 {
     if (arg->event.type == sfEvtMouseButtonPressed) {
         game(arg);
     }
 }
 
-static void gameovercond4(arg_t *arg)
+static int gameovercond5a(arg_t *arg)
+{
+    if (arg->event.type == sfEvtMouseButtonPressed) {
+        sfRenderWindow_close(arg->window);
+    }
+}
+
+void if_clickboutongameover(arg_t *arg)
+{
+    arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
+    printf("%d , %d\n", arg->mouse.x, arg->mouse.y);
+    if (arg->mouse.x >= 684 && arg->mouse.x <= 899) {
+        if (arg->mouse.y >= 595 && arg->mouse.y <= 648) {
+            gameovercond5a(arg);
+        }
+    }
+    if (arg->mouse.x >= 686 && arg->mouse.x <= 914) {
+        if (arg->mouse.y >= 454 && arg->mouse.y <= 548) {
+            gameovercond5(arg);
+        }
+    }
+}
+
+static int gameovercond6(arg_t *arg)
+{
+    sfRenderWindow_clear(arg->window, sfWhite);
+    if_clickboutongameover(arg);
+    sfRenderWindow_drawSprite(arg->window, arg->sprite, NULL);
+    sfRenderWindow_drawSprite(arg->window, arg->interface, NULL);
+    sfRenderWindow_drawSprite(arg->window, arg->restart, NULL);
+    sfRenderWindow_drawSprite(arg->window, arg->sprite_exit, NULL);
+    sfRenderWindow_drawSprite(arg->window, arg->sprite_epee, NULL);
+    sfRenderWindow_display(arg->window);
+}
+
+static int gameovercond4(arg_t *arg)
 {
     if (arg->event.type == sfEvtClosed) {
         sfRenderWindow_close(arg->window);
     }
 }
 
-static void gameovercond3(arg_t *arg)
+static int gameovercond3(arg_t *arg)
 {
+    sfSprite_setTexture(arg->sprite_exit, arg->exit, sfTrue);
+    sfSprite_setScale(arg->sprite_exit, arg->scale_exit);
+    sfSprite_setPosition(arg->sprite_exit, arg->pos_exit);
     sfSprite_setTexture(arg->sprite_epee, arg->epee, sfTrue);
     sfSprite_setScale(arg->sprite_epee, arg->scale_epee);
     sfSprite_setPosition(arg->sprite_epee, arg->pos_epee);
@@ -39,7 +77,7 @@ static void gameovercond3(arg_t *arg)
     sfMusic_play(arg->music_gameover);
 }
 
-static void gameovercond2(arg_t *arg)
+static int gameovercond2(arg_t *arg)
 {
     arg->scale = (sfVector2f){3, 1.3};
     arg->scale_interface = (sfVector2f){3, 1.5};
@@ -50,13 +88,17 @@ static void gameovercond2(arg_t *arg)
     arg->pos_epee = (sfVector2f){0, 0};
 }
 
-static void gameovercond1(arg_t *arg)
+static int gameovercond1(arg_t *arg)
 {
     arg->texture = sfTexture_createFromFile
         ("./image/cimeterydeath.jpg", NULL);
     arg->sprite = sfSprite_create();
     arg->texture02 = sfTexture_createFromFile
         ("./image/titlegameover-removebg-preview.png", NULL);
+    arg->exit = sfTexture_createFromFile("./image/exit_gameover.png", NULL);
+    arg->scale_exit = (sfVector2f){0.5, 0.3};
+    arg->pos_exit = (sfVector2f){671, 550};
+    arg->sprite_exit = sfSprite_create();
     arg->interface = sfSprite_create();
     arg->texture03 = sfTexture_createFromFile
         ("./image/restart_game_over-removebg-preview.png", NULL);
@@ -66,16 +108,6 @@ static void gameovercond1(arg_t *arg)
     arg->sprite_epee = sfSprite_create();
     arg->music_gameover = sfMusic_createFromFile
         ("./music/game_over.wav");
-}
-
-void if_clickboutongameover(arg_t *arg)
-{
-    arg->mouse = sfMouse_getPositionRenderWindow(arg->window);
-    if (arg->mouse.x >= 686 && arg->mouse.x <= 914) {
-        if (arg->mouse.y >= 454 && arg->mouse.y <= 548) {
-            gameovercond5(arg);
-        }
-    }
 }
 
 int gameover(arg_t *arg)
@@ -91,13 +123,7 @@ int gameover(arg_t *arg)
             arg->pos_epee.y = arg->mouse.y - 25;
             sfSprite_setPosition(arg->sprite_epee, arg->pos_epee);
         }
-        sfRenderWindow_clear(arg->window, sfWhite);
-        if_clickboutongameover(arg);
-        sfRenderWindow_drawSprite(arg->window, arg->sprite, NULL);
-        sfRenderWindow_drawSprite(arg->window, arg->interface, NULL);
-        sfRenderWindow_drawSprite(arg->window, arg->restart, NULL);
-        sfRenderWindow_drawSprite(arg->window, arg->sprite_epee, NULL);
-        sfRenderWindow_display(arg->window);
+        gameovercond6(arg);
     }
     return 0;
 }
