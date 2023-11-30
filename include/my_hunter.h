@@ -119,6 +119,7 @@ typedef struct arg{
     sfVector2f pos_text4;
     sfVector2f scale_text4;
     int i;
+    float vitesse;
 
 
 } arg_t;

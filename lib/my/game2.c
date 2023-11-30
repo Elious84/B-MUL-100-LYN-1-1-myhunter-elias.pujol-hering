@@ -38,6 +38,7 @@ static void game2cond8(arg_t *arg)
     arg->spriteBounds = sfSprite_getGlobalBounds(arg->sprite_monster);
     if (sfFloatRect_contains(&arg->spriteBounds, arg->mouse.x, arg->mouse.y)) {
         arg->score += 10;
+        arg->move = (sfVector2f){arg->vitesse += 0.005, 0};
         arg->len_score = arg->score;
         arg->longueur = 0;
         while (arg->len_score != 0) {

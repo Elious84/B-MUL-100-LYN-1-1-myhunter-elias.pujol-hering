@@ -140,6 +140,7 @@ static void gamecond2(arg_t *arg)
 
 void game(arg_t *arg)
 {
+    arg->vitesse = 0.5;
     arg->score = 0;
     arg->indice = 0;
     arg->nb_frame = 10;
@@ -148,7 +149,7 @@ void game(arg_t *arg)
     arg->maximum = 600;
     arg->vie = 3;
     arg->reset_time = 0.1;
-    arg->move = (sfVector2f){0.5, 0};
+    arg->move = (sfVector2f){arg->vitesse, 0};
     gamecond2(arg);
     gamecond3(arg);
     gamecond4(arg),
