@@ -106,7 +106,7 @@ static void gameovercond1(arg_t *arg)
         ("./image/epee.png", NULL);
     arg->sprite_epee = sfSprite_create();
     arg->music_gameover = sfMusic_createFromFile
-        ("./music/game_over.wav");
+        ("./music/game_over.flac");
 }
 
 int gameover(arg_t *arg)

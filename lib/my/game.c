@@ -7,8 +7,20 @@
 
 #include "../../include/my_hunter.h"
 
+static void gamecond10(arg_t *arg)
+{
+    arg->sprite_monster_death = sfSprite_create();
+    arg->epee = sfTexture_createFromFile("./image/epee.png", NULL);
+    arg->sprite_epee = sfSprite_create();
+    arg->epee2 = sfTexture_createFromFile("./image/epee.png", NULL);
+    arg->sprite_epee2 = sfSprite_create();
+}
+
 static void gamecond8(arg_t *arg)
 {
+    arg->texture_pause =
+        sfTexture_createFromFile("./image/menu_pause.png", NULL);
+    arg->sprite_pause = sfSprite_create();
     arg->sprite_vie_1 = sfSprite_create();
     arg->vie_2 = sfTexture_createFromFile("./image/vie_2.png", NULL);
     arg->sprite_vie_2 = sfSprite_create();
@@ -22,13 +34,12 @@ static void gamecond8(arg_t *arg)
     arg->sprite_monster = sfSprite_create();
     arg->monstre_death = sfTexture_createFromFile
         ("./image/dragon_death.png", NULL);
-    arg->sprite_monster_death = sfSprite_create();
-    arg->epee = sfTexture_createFromFile("./image/epee.png", NULL);
-    arg->sprite_epee = sfSprite_create();
+    gamecond10(arg);
 }
 
 static void gamecond7(arg_t *arg)
 {
+    arg->scale_pause = (sfVector2f){1.57, 1.18};
     arg->scale = (sfVector2f){1.34, 1.37};
     arg->scale_interface = (sfVector2f){0.8, 0.15};
     arg->pos_interface = (sfVector2f){30, 745};
@@ -43,6 +54,9 @@ static void gamecond7(arg_t *arg)
 
 static void gamecond6(arg_t *arg)
 {
+    sfSprite_setScale(arg->sprite_epee2, arg->scale_epee2);
+    sfSprite_setPosition(arg->sprite_epee2, arg->pos_epee2);
+    sfSprite_setScale(arg->sprite_pause, arg->scale_pause);
     sfSprite_setTexture(arg->sprite_epee, arg->epee, sfTrue);
     sfSprite_setScale(arg->sprite_epee, arg->scale_epee);
     sfSprite_setPosition(arg->sprite_epee, arg->pos_epee);
@@ -110,7 +124,8 @@ static void gamecond3(arg_t *arg)
     arg->pos_text2 = (sfVector2f){700, 710};
     arg->scale_text = (sfVector2f){0.22, 0.22};
     arg->pos_text = (sfVector2f){443, 710};
-    arg->scale_epee = (sfVector2f){0.22, 0.22};
+    arg->scale_epee2 = (sfVector2f){0.22, 0.22};
+    arg->pos_epee2 = (sfVector2f){0, 0};
     arg->scale_text3 = (sfVector2f){0.22, 0.22};
     arg->pos_text3 = (sfVector2f){1335, 710};
     arg->scale_text4 = (sfVector2f){0.22, 0.22};
@@ -132,8 +147,8 @@ static void gamecond2(arg_t *arg)
     arg->font3 = sfFont_createFromFile("./police/Gamer.ttf");
     arg->font2 = sfFont_createFromFile("./police/Gamer.ttf");
     arg->font = sfFont_createFromFile("./police/Gamer.ttf");
-    arg->music = sfMusic_createFromFile("./music/game.wav");
-    arg->music_epee = sfMusic_createFromFile("./music/music_epee.wav");
+    arg->music = sfMusic_createFromFile("./music/game.flac");
+    arg->music_epee = sfMusic_createFromFile("./music/music_epee.flac");
     arg->vie_1 = sfTexture_createFromFile("./image/vie_1.png", NULL);
     gamecond8(arg);
 }

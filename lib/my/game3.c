@@ -44,3 +44,17 @@ int game3cond1(arg_t *arg)
     close(arg->fd);
     return 0;
 }
+
+void maincond12(void)
+{
+    my_putstr("-Holding down the mouse button slows down the dragons\n");
+    my_putstr("-Dragon speed increases with each defeat\n");
+    my_putstr("-Press 'Esc' to pause the game\n");
+    my_putstr("-Press 'Esc' again or click the ");
+    my_putstr("left button to resume from the pause menu\n");
+    my_putstr("-The left button is used ");
+    my_putstr("to go to the Game Over screen intentionally\n");
+    my_putstr("-Regardless of the menu, ");
+    my_putstr("you will see the Game Over screen\n");
+    my_putstr("         GOOD LUCK           \n");
+}

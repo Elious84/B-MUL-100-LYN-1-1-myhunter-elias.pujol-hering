@@ -28,19 +28,18 @@ void maincond11(arg_t *arg)
 void maincond10(char **av)
 {
     if (av[1][0] == '-' && av[1][1] == 'h') {
-        my_putstr("Pour commencer le jeu appuyer sur le bouton start\n");
-        my_putstr("Règle du jeu:\n");
-        my_putstr("-Survivre le plus longtemps");
-        my_putstr(" possible et avoir le meilleur score\n");
-        my_putstr("-Chaque Dragon touchés vous ");
-        my_putstr("augmente votre score de 10 points\n");
-        my_putstr("-Eviter que les dragons depasse");
-        my_putstr(" de la fenetre sinon une vie en moins\n");
-        my_putstr("-Vous disposez de 3 vie sinon GAME OVER\n");
-        my_putstr("-Appuyer longtemp sur votre souris");
-        my_putstr(" permet de ralentir les dragons\n");
-        my_putstr("-Pour chaque dragon abbatue la vitesse augmente\n");
-        my_putstr("         BONNE CHANCE           \n");
+        my_putstr("To start the game, press the start button\n");
+        my_putstr("Game rules:\n");
+        my_putstr("-Survive as long as possible ");
+        my_putstr("and achieve the highest score\n");
+        my_putstr("-Each hit on a dragon increases ");
+        my_putstr("your score by 10 points\n");
+        my_putstr("-Avoid letting dragons pass\n");
+        my_putstr("-Dragon speed increases with ");
+        my_putstr("each destruction; otherwise, lose a life\n");
+        my_putstr("-You start with 3 lives; it's ");
+        my_putstr("game over when you run out\n");
+        maincond12();
     }
 }
 

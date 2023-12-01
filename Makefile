@@ -13,6 +13,7 @@ SRC_LIB	= lib/my/game.c \
 	lib/my/my_putchar.c \
 	lib/my/my_strlen.c \
 	lib/my/game3.c \
+	lib/my/menu_pause.c \
 	lib/my/gameover.c
 
 

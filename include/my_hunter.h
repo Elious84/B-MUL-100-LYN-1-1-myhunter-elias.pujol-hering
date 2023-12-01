@@ -40,6 +40,7 @@ typedef struct arg{
     int nb_frame;
     sfMusic* music;
     sfMusic* music_epee;
+    sfMusic* music_epee2;
     sfClock *Clock;
     sfTexture *vie_1;
     sfSprite *sprite_vie_1;
@@ -55,8 +56,12 @@ typedef struct arg{
     sfSprite *interface;
     sfTexture *monstre;
     sfSprite *sprite_monster;
+    sfTexture *epee2;
     sfTexture *epee;
+    sfSprite *sprite_epee2;
     sfSprite *sprite_epee;
+    sfVector2f scale_epee2;
+    sfVector2f pos_epee2;
     sfVector2f scale_epee;
     sfVector2f pos_epee;
     sfVector2f scale_vie;
@@ -120,7 +125,11 @@ typedef struct arg{
     sfVector2f scale_text4;
     int i;
     float vitesse;
-
+    int indice_pause;
+    sfTexture *texture_pause;
+    sfSprite *sprite_pause;
+    sfVector2f pos_pause;
+    sfVector2f scale_pause;
 
 } arg_t;
 
@@ -135,5 +144,7 @@ int my_strlen(char const *str);
 void game3cond(arg_t *arg);
 int game3cond1(arg_t *arg);
 int game3cond4(arg_t *arg);
+void menu_pause(arg_t *arg);
+void maincond12(void);
 
 #endif

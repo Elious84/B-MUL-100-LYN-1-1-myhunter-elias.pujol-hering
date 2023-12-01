@@ -156,6 +156,7 @@ void game2(arg_t *arg)
     game2cond10(arg);
     while (sfRenderWindow_isOpen(arg->window)) {
         while (sfRenderWindow_pollEvent(arg->window, &arg->event)) {
+            menu_pause(arg);
             game2cond1(arg);
         }
         game2cond2(arg);
