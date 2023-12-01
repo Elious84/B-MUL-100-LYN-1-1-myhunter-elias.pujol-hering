@@ -54,6 +54,8 @@ void maincond12(void)
     my_putstr("left button to resume from the pause menu\n");
     my_putstr("-The left button is used ");
     my_putstr("to go to the Game Over screen intentionally\n");
+    my_putstr("-There are more levels in the game ");
+    my_putstr("because the speed of enemies increases\n");
     my_putstr("-Regardless of the menu, ");
     my_putstr("you will see the Game Over screen\n");
     my_putstr("         GOOD LUCK           \n");
